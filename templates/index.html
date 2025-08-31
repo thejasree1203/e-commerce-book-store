@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>📚 BookStore - Engineering Books Platform</title>
+  <!-- Responsive Meta -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap CSS (CDN) -->
+  <link 
+    rel="stylesheet" 
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+  />
+  
+  <!-- Font Awesome Icons -->
+  <link 
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  
+  <!-- Bootstrap Icons -->
+  <link 
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+  />
+
+  <!-- Blog Theme CSS -->
+  <link rel="stylesheet" href="static/css/styles.css">
+
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <i class="fas fa-book me-2"></i>BookStore
+      </a>
+      <button 
+        class="navbar-toggler" 
+        type="button" 
+        data-bs-toggle="collapse" 
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="navbarNav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <!-- Home -->
+          <li class="nav-item">
+            <a id="navHome" class="nav-link">
+              <i class="fas fa-home me-2"></i>Home
+            </a>
+          </li>
+          <!-- Books -->
+          <li class="nav-item">
+            <a id="navBooks" class="nav-link hidden">
+              <i class="fas fa-book me-2"></i>Books
+            </a>
+          </li>
+          <!-- Cart -->
+          <li class="nav-item">
+            <a id="navCart" class="nav-link hidden cart-badge">
+              <i class="fas fa-shopping-cart me-2"></i>Cart
+              <span id="cartCount" class="cart-count" style="display: none;">0</span>
+            </a>
+          </li>
+          <!-- Profile -->
+          <li class="nav-item">
+            <a id="navProfile" class="nav-link hidden">
+              <i class="fas fa-user-circle me-2"></i>Profile
+            </a>
+          </li>
+          <!-- Login (only when logged out) -->
+          <li class="nav-item">
+            <a id="navLogin" class="nav-link">
+              <i class="fas fa-sign-in-alt me-2"></i>Login
+            </a>
+          </li>
+          <!-- Register (only when logged out) -->
+          <li class="nav-item">
+            <a id="navRegister" class="nav-link">
+              <i class="fas fa-user-plus me-2"></i>Register
+            </a>
+          </li>
+          <!-- Logout (only when logged in) -->
+          <li class="nav-item">
+            <a id="navLogout" class="nav-link hidden">
+              <i class="fas fa-sign-out-alt me-2"></i>Logout
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Message Container -->
+  <div id="navMessage" class="container mt-3"></div>
+
+  <!-- Main Content Container -->
+  <main class="main-content">
+    
+    <!-- Home Section -->
+    <div id="homeSection" class="section-container">
+      <div class="container">
+        <div class="home-hero text-center">
+          <h1 class="hero-title">
+            <i class="fas fa-book me-3"></i>Welcome to BookStore
+          </h1>
+          <p class="hero-subtitle">
+            Discover the best engineering books across Civil, Mechanical, Electrical, and Computer Science disciplines
+          </p>
+          <div class="hero-buttons">
+            <a href="#" class="btn btn-primary btn-lg me-3" onclick="showSection('booksSection')">
+              <i class="fas fa-book me-2"></i>Browse Books
+            </a>
+            <a href="#" class="btn btn-outline-primary btn-lg" onclick="showSection('registerSection')">
+              <i class="fas fa-user-plus me-2"></i>Get Started
+            </a>
+          </div>
+        </div>
+        
+        <div class="row mt-5">
+          <div class="col-md-3 text-center mb-4">
+            <div class="category-card">
+              <div class="card-icon">
+                <i class="fas fa-building fa-3x text-primary"></i>
+              </div>
+              <h4 class="card-title">Civil Engineering</h4>
+              <p class="card-text">Structural analysis, construction, and infrastructure</p>
+            </div>
+          </div>
+          <div class="col-md-3 text-center mb-4">
+            <div class="category-card">
+              <div class="card-icon">
+                <i class="fas fa-cogs fa-3x text-primary"></i>
+              </div>
+              <h4 class="card-title">Mechanical Engineering</h4>
+              <p class="card-text">Thermodynamics, mechanics, and manufacturing</p>
+            </div>
+          </div>
+          <div class="col-md-3 text-center mb-4">
+            <div class="category-card">
+              <div class="card-icon">
+                <i class="fas fa-bolt fa-3x text-primary"></i>
+              </div>
+              <h4 class="card-title">Electrical Engineering</h4>
+              <p class="card-text">Power systems, electronics, and control</p>
+            </div>
+          </div>
+          <div class="col-md-3 text-center mb-4">
+            <div class="category-card">
+              <div class="card-icon">
+                <i class="fas fa-laptop-code fa-3x text-primary"></i>
+              </div>
+              <h4 class="card-title">Computer Science</h4>
+              <p class="card-text">Programming, algorithms, and software engineering</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Books Section -->
+    <div id="booksSection" class="section-container hidden">
+      <div class="container">
+        <div class="section-header text-center mb-5">
+          <h1 class="section-title">
+            <i class="fas fa-book me-3"></i>Browse Books
+          </h1>
+          <p class="section-subtitle">Explore our collection of engineering books</p>
+        </div>
+        
+        <div class="books-header mb-4">
+          <div class="row align-items-center">
+            <div class="col-md-6">
+              <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="bookSearchBar" class="search-input" placeholder="Search books, authors, or categories...">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="category-filters">
+                <button class="category-btn active" onclick="filterBooksByCategory('all')">All</button>
+                <button class="category-btn" onclick="filterBooksByCategory('Civil')">Civil</button>
+                <button class="category-btn" onclick="filterBooksByCategory('Mechanical')">Mechanical</button>
+                <button class="category-btn" onclick="filterBooksByCategory('Electrical')">Electrical</button>
+                <button class="category-btn" onclick="filterBooksByCategory('Computers')">Computers</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div id="booksMessage"></div>
+        <div id="booksGrid"></div>
+      </div>
+    </div>
+
+    <!-- Cart Section -->
+    <div id="cartSection" class="section-container hidden">
+      <div class="container">
+        <div class="section-header text-center mb-5">
+          <h1 class="section-title">
+            <i class="fas fa-shopping-cart me-3"></i>Your Cart
+          </h1>
+          <p class="section-subtitle">Review your selected books</p>
+        </div>
+        
+        <div id="cartMessage"></div>
+        <div id="cartItems"></div>
+      </div>
+    </div>
+
+    <!-- Profile Section -->
+    <div id="profileSection" class="section-container hidden">
+      <div class="container">
+        <div class="section-header text-center mb-5">
+          <h1 class="section-title">
+            <i class="fas fa-user-circle me-3"></i>User Profile
+          </h1>
+        </div>
+        
+        <div class="profile-header text-center mb-5">
+          <img id="profilePic" src="/static/user_photos/default-profile.png" alt="Profile Picture" class="profile-pic">
+          <h2 id="profileName" class="profile-name">User Name</h2>
+        </div>
+        
+        <div id="profileInfo" class="profile-info mb-5">
+          <!-- Profile information will be loaded here -->
+        </div>
+        
+        <div class="row">
+          <div class="col-md-6">
+            <div class="info-card">
+              <div class="card-header">
+                <h5><i class="fas fa-shopping-cart me-2"></i>Cart Summary</h5>
+              </div>
+              <div class="card-body">
+                <div id="cartSummary">
+                  <!-- Cart summary will be loaded here -->
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="info-card">
+              <div class="card-header">
+                <h5><i class="fas fa-tags me-2"></i>Categories in Cart</h5>
+              </div>
+              <div class="card-body">
+                <div id="cartCategories">
+                  <!-- Categories will be loaded here -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Register Section -->
+    <div id="registerSection" class="auth-section hidden">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-6 col-lg-5">
+            <div class="auth-card">
+              <div class="auth-header text-center mb-4">
+                <h2 class="auth-title">
+                  <i class="fas fa-user-plus me-2"></i>Create Account
+                </h2>
+                <p class="auth-subtitle">Join our community of book lovers</p>
+              </div>
+              
+              <form id="registerForm">
+                <div class="form-group mb-3">
+                  <label for="regUsername" class="form-label">Username</label>
+                  <input type="text" id="regUsername" class="form-control" required>
+                </div>
+                
+                <div class="form-group mb-3">
+                  <label for="regEmail" class="form-label">Email</label>
+                  <input type="email" id="regEmail" class="form-control" required>
+                </div>
+                
+                <div class="form-group mb-4">
+                  <label for="regPassword" class="form-label">Password</label>
+                  <input type="password" id="regPassword" class="form-control" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block w-100">
+                  <i class="fas fa-user-plus me-2"></i>Create Account
+                </button>
+              </form>
+              
+              <div class="text-center mt-4">
+                <p class="auth-footer">Already have an account? <a href="#" id="signInLink">Sign In</a></p>
+              </div>
+              
+              <div id="registerMessage"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Login Section -->
+    <div id="loginSection" class="auth-section hidden">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-6 col-lg-5">
+            <div class="auth-card">
+              <div class="auth-header text-center mb-4">
+                <h2 class="auth-title">
+                  <i class="fas fa-sign-in-alt me-2"></i>Welcome Back
+                </h2>
+                <p class="auth-subtitle">Sign in to your account</p>
+              </div>
+              
+              <form id="loginForm">
+                <div class="form-group mb-3">
+                  <label for="loginUsername" class="form-label">Username or Email</label>
+                  <input type="text" id="loginUsername" class="form-control" required>
+                </div>
+                
+                <div class="form-group mb-4">
+                  <label for="loginPassword" class="form-label">Password</label>
+                  <input type="password" id="loginPassword" class="form-control" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block w-100">
+                  <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                </button>
+              </form>
+              
+              <div class="text-center mt-4">
+                <p class="auth-footer">Don't have an account? <a href="#" id="signUpLink">Sign Up</a></p>
+              </div>
+              
+              <div id="loginMessage"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <h5 class="footer-title">BookStore</h5>
+          <p class="footer-text">Your gateway to engineering knowledge</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p class="footer-text">&copy; 2024 BookStore. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JS -->
+  <script src="static/js/main.js"></script>
+</body>
+</html>

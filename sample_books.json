@@ -1,0 +1,298 @@
+{
+    "Civil": [
+        {
+            "name": "Structural Analysis",
+            "author": "R.C. Hibbeler",
+            "price": "₹699",
+            "year": 2021
+        },
+        {
+            "name": "Concrete Technology",
+            "author": "M.L. Gambhir",
+            "price": "₹549",
+            "year": 2020
+        },
+        {
+            "name": "Soil Mechanics",
+            "author": "B.C. Punmia",
+            "price": "₹599",
+            "year": 2019
+        },
+        {
+            "name": "Surveying Volume 1",
+            "author": "S.K. Duggal",
+            "price": "₹499",
+            "year": 2022
+        },
+        {
+            "name": "Transportation Engineering",
+            "author": "C.S. Papacostas",
+            "price": "₹749",
+            "year": 2021
+        },
+        {
+            "name": "Water Resources Engineering",
+            "author": "Larry W. Mays",
+            "price": "₹850",
+            "year": 2020
+        },
+        {
+            "name": "Building Materials",
+            "author": "S.K. Duggal",
+            "price": "₹399",
+            "year": 2018
+        },
+        {
+            "name": "Environmental Engineering",
+            "author": "Howard S. Peavy",
+            "price": "₹699",
+            "year": 2021
+        },
+        {
+            "name": "Design of Steel Structures",
+            "author": "N. Subramanian",
+            "price": "₹799",
+            "year": 2019
+        },
+        {
+            "name": "Hydrology",
+            "author": "K. Subramanya",
+            "price": "₹599",
+            "year": 2022
+        },
+        {
+            "name": "Construction Planning",
+            "author": "P.S. Gahlot",
+            "price": "₹649",
+            "year": 2020
+        },
+        {
+            "name": "Bridge Engineering",
+            "author": "J.A.L. Waddell",
+            "price": "₹999",
+            "year": 2021
+        }
+    ],
+    "Mechanical": [
+        {
+            "name": "Thermodynamics",
+            "author": "Yunus A. Cengel",
+            "price": "₹799",
+            "year": 2021
+        },
+        {
+            "name": "Fluid Mechanics",
+            "author": "Frank M. White",
+            "price": "₹749",
+            "year": 2020
+        },
+        {
+            "name": "Theory of Machines",
+            "author": "S.S. Rattan",
+            "price": "₹699",
+            "year": 2019
+        },
+        {
+            "name": "Strength of Materials",
+            "author": "R.K. Bansal",
+            "price": "₹599",
+            "year": 2018
+        },
+        {
+            "name": "Heat Transfer",
+            "author": "J.P. Holman",
+            "price": "₹699",
+            "year": 2022
+        },
+        {
+            "name": "Engineering Mechanics",
+            "author": "Timoshenko",
+            "price": "₹649",
+            "year": 2021
+        },
+        {
+            "name": "IC Engines",
+            "author": "V. Ganesan",
+            "price": "₹749",
+            "year": 2020
+        },
+        {
+            "name": "Manufacturing Technology",
+            "author": "P.N. Rao",
+            "price": "₹599",
+            "year": 2021
+        },
+        {
+            "name": "Dynamics of Machinery",
+            "author": "Hannah & Stephens",
+            "price": "₹799",
+            "year": 2019
+        },
+        {
+            "name": "Robotics",
+            "author": "John J. Craig",
+            "price": "₹999",
+            "year": 2022
+        },
+        {
+            "name": "Production Engineering",
+            "author": "Kalpakjian",
+            "price": "₹849",
+            "year": 2020
+        },
+        {
+            "name": "Refrigeration & Air Conditioning",
+            "author": "C.P. Arora",
+            "price": "₹899",
+            "year": 2021
+        }
+    ],
+    "Electrical": [
+        {
+            "name": "Electrical Machines",
+            "author": "D.P. Kothari",
+            "price": "₹749",
+            "year": 2021
+        },
+        {
+            "name": "Power Electronics",
+            "author": "P.S. Bimbhra",
+            "price": "₹799",
+            "year": 2020
+        },
+        {
+            "name": "Control Systems",
+            "author": "Nagrath & Gopal",
+            "price": "₹699",
+            "year": 2019
+        },
+        {
+            "name": "Circuit Theory",
+            "author": "A. Chakrabarti",
+            "price": "₹599",
+            "year": 2022
+        },
+        {
+            "name": "Power Systems",
+            "author": "C.L. Wadhwa",
+            "price": "₹849",
+            "year": 2020
+        },
+        {
+            "name": "Electrical Measurements",
+            "author": "E.W. Golding",
+            "price": "₹649",
+            "year": 2018
+        },
+        {
+            "name": "Renewable Energy",
+            "author": "Godfrey Boyle",
+            "price": "₹999",
+            "year": 2021
+        },
+        {
+            "name": "Switchgear & Protection",
+            "author": "Sunil S. Rao",
+            "price": "₹699",
+            "year": 2019
+        },
+        {
+            "name": "Digital Electronics",
+            "author": "M. Morris Mano",
+            "price": "₹749",
+            "year": 2020
+        },
+        {
+            "name": "Signals & Systems",
+            "author": "Oppenheim",
+            "price": "₹799",
+            "year": 2021
+        },
+        {
+            "name": "High Voltage Engineering",
+            "author": "E. Kuffel",
+            "price": "₹899",
+            "year": 2019
+        },
+        {
+            "name": "Electrical Power Utilization",
+            "author": "Suryanarayana",
+            "price": "₹699",
+            "year": 2020
+        }
+    ],
+    "Computers": [
+        {
+            "name": "Python Programming",
+            "author": "John Doe",
+            "price": "₹499",
+            "year": 2022
+        },
+        {
+            "name": "Java: The Complete Reference",
+            "author": "Herbert Schildt",
+            "price": "₹799",
+            "year": 2021
+        },
+        {
+            "name": "Data Structures & Algorithms",
+            "author": "Mark Allen Weiss",
+            "price": "₹699",
+            "year": 2020
+        },
+        {
+            "name": "Operating System Concepts",
+            "author": "Silberschatz",
+            "price": "₹849",
+            "year": 2019
+        },
+        {
+            "name": "Computer Networks",
+            "author": "Andrew S. Tanenbaum",
+            "price": "₹899",
+            "year": 2021
+        },
+        {
+            "name": "Database System Concepts",
+            "author": "Abraham Silberschatz",
+            "price": "₹799",
+            "year": 2020
+        },
+        {
+            "name": "Artificial Intelligence",
+            "author": "Stuart Russell",
+            "price": "₹999",
+            "year": 2021
+        },
+        {
+            "name": "Machine Learning",
+            "author": "Tom Mitchell",
+            "price": "₹899",
+            "year": 2019
+        },
+        {
+            "name": "Deep Learning",
+            "author": "Ian Goodfellow",
+            "price": "₹999",
+            "year": 2020
+        },
+        {
+            "name": "Computer Organization",
+            "author": "Carl Hamacher",
+            "price": "₹749",
+            "year": 2021
+        },
+        {
+            "name": "Web Technologies",
+            "author": "Uttam K. Roy",
+            "price": "₹699",
+            "year": 2020
+        },
+        {
+            "name": "C Programming",
+            "author": "Dennis Ritchie",
+            "price": "₹599",
+            "year": 2018
+        }
+    ]
+}

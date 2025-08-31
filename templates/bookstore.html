@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>📚 BookStore - Engineering Books Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="static/css/bookstore.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <i class="fas fa-book me-2"></i>BookStore
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="navbarNav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <!-- Home -->
+          <li class="nav-item">
+            <a id="navHome" class="nav-link">
+              <i class="fas fa-home me-2"></i>Home
+            </a>
+          </li>
+          <!-- Books -->
+          <li class="nav-item">
+            <a id="navBooks" class="nav-link hidden">
+              <i class="fas fa-book me-2"></i>Books
+            </a>
+          </li>
+          <!-- Cart -->
+          <li class="nav-item">
+            <a id="navCart" class="nav-link hidden cart-badge">
+              <i class="fas fa-shopping-cart me-2"></i>Cart
+              <span id="cartCount" class="cart-count" style="display: none;">0</span>
+            </a>
+          </li>
+          <!-- Profile -->
+          <li class="nav-item">
+            <a id="navProfile" class="nav-link hidden">
+              <i class="fas fa-user-circle me-2"></i>Profile
+            </a>
+          </li>
+          <!-- Login (only when logged out) -->
+          <li class="nav-item">
+            <a id="navLogin" class="nav-link">
+              <i class="fas fa-sign-in-alt me-2"></i>Login
+            </a>
+          </li>
+          <!-- Register (only when logged out) -->
+          <li class="nav-item">
+            <a id="navRegister" class="nav-link">
+              <i class="fas fa-user-plus me-2"></i>Register
+            </a>
+          </li>
+          <!-- Logout (only when logged in) -->
+          <li class="nav-item">
+            <a id="navLogout" class="nav-link hidden">
+              <i class="fas fa-sign-out-alt me-2"></i>Logout
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Message Container -->
+  <div id="navMessage" class="container mt-3"></div>
+
+  <!-- Home Section -->
+  <div id="homeSection" class="section-container">
+    <div class="home-hero">
+      <h1>Welcome to BookStore</h1>
+      <p>Discover the best engineering books across Civil, Mechanical, Electrical, and Computer Science disciplines</p>
+      <div class="hero-buttons">
+        <a href="#" class="hero-btn primary" onclick="showSection('booksSection')">
+          <i class="fas fa-book me-2"></i>Browse Books
+        </a>
+        <a href="#" class="hero-btn secondary" onclick="showSection('registerSection')">
+          <i class="fas fa-user-plus me-2"></i>Get Started
+        </a>
+      </div>
+    </div>
+    
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3 text-center mb-4">
+          <div class="category-card">
+            <i class="fas fa-building fa-3x text-primary mb-3"></i>
+            <h4>Civil Engineering</h4>
+            <p>Structural analysis, construction, and infrastructure</p>
+          </div>
+        </div>
+        <div class="col-md-3 text-center mb-4">
+          <div class="category-card">
+            <i class="fas fa-cogs fa-3x text-primary mb-3"></i>
+            <h4>Mechanical Engineering</h4>
+            <p>Thermodynamics, mechanics, and manufacturing</p>
+          </div>
+        </div>
+        <div class="col-md-3 text-center mb-4">
+          <div class="category-card">
+            <i class="fas fa-bolt fa-3x text-primary mb-3"></i>
+            <h4>Electrical Engineering</h4>
+            <p>Power systems, electronics, and control</p>
+          </div>
+        </div>
+        <div class="col-md-3 text-center mb-4">
+          <div class="category-card">
+            <i class="fas fa-laptop-code fa-3x text-primary mb-3"></i>
+            <h4>Computer Science</h4>
+            <p>Programming, algorithms, and software engineering</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Books Section -->
+  <div id="booksSection" class="section-container hidden">
+    <div class="container">
+      <h1 class="section-title">Browse Books</h1>
+      
+      <div class="books-header">
+        <div class="search-container">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="bookSearchBar" class="search-input" placeholder="Search books, authors, or categories...">
+        </div>
+        
+        <div class="category-filters">
+          <button class="category-btn active" onclick="filterBooksByCategory('all')">All</button>
+          <button class="category-btn" onclick="filterBooksByCategory('Civil')">Civil</button>
+          <button class="category-btn" onclick="filterBooksByCategory('Mechanical')">Mechanical</button>
+          <button class="category-btn" onclick="filterBooksByCategory('Electrical')">Electrical</button>
+          <button class="category-btn" onclick="filterBooksByCategory('Computers')">Computers</button>
+        </div>
+      </div>
+      
+      <div id="booksMessage"></div>
+      <div id="booksGrid"></div>
+    </div>
+  </div>
+
+  <!-- Cart Section -->
+  <div id="cartSection" class="section-container hidden">
+    <div class="container">
+      <div class="cart-header">
+        <h1 class="cart-title">
+          <i class="fas fa-shopping-cart me-2"></i>Your Cart
+        </h1>
+      </div>
+      
+      <div id="cartMessage"></div>
+      <div id="cartItems"></div>
+    </div>
+  </div>
+
+  <!-- Profile Section -->
+  <div id="profileSection" class="section-container hidden">
+    <div class="container">
+      <div class="profile-header">
+        <img id="profilePic" src="/static/user_photos/default-profile.png" alt="Profile Picture" class="profile-pic">
+        <h2 id="profileName">User Name</h2>
+      </div>
+      
+      <div id="profileInfo" class="profile-info">
+        <!-- Profile information will be loaded here -->
+      </div>
+      
+      <div class="row">
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-header">
+              <h5><i class="fas fa-shopping-cart me-2"></i>Cart Summary</h5>
+            </div>
+            <div class="card-body">
+              <div id="cartSummary">
+                <!-- Cart summary will be loaded here -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-header">
+              <h5><i class="fas fa-tags me-2"></i>Categories in Cart</h5>
+            </div>
+            <div class="card-body">
+              <div id="cartCategories">
+                <!-- Categories will be loaded here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Section -->
+  <div id="registerSection" class="auth-section hidden">
+    <div class="auth-card">
+      <h2 class="auth-title">
+        <i class="fas fa-user-plus me-2"></i>Create Account
+      </h2>
+      
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="regUsername" class="form-label">Username</label>
+          <input type="text" id="regUsername" class="form-control" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="regEmail" class="form-label">Email</label>
+          <input type="email" id="regEmail" class="form-control" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="regPassword" class="form-label">Password</label>
+          <input type="password" id="regPassword" class="form-control" required>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-block">
+          <i class="fas fa-user-plus me-2"></i>Create Account
+        </button>
+      </form>
+      
+      <div class="text-center mt-4">
+        <p>Already have an account? <a href="#" id="signInLink">Sign In</a></p>
+      </div>
+      
+      <div id="registerMessage"></div>
+    </div>
+  </div>
+
+  <!-- Login Section -->
+  <div id="loginSection" class="auth-section hidden">
+    <div class="auth-card">
+      <h2 class="auth-title">
+        <i class="fas fa-sign-in-alt me-2"></i>Welcome Back
+      </h2>
+      
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUsername" class="form-label">Username</label>
+          <input type="text" id="loginUsername" class="form-control" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="loginPassword" class="form-label">Password</label>
+          <input type="password" id="loginPassword" class="form-control" required>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-block">
+          <i class="fas fa-sign-in-alt me-2"></i>Sign In
+        </button>
+      </form>
+      
+      <div class="text-center mt-4">
+        <p>Don't have an account? <a href="#" id="signUpLink">Sign Up</a></p>
+      </div>
+      
+      <div id="loginMessage"></div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JS -->
+  <script src="static/js/main.js"></script>
+</body>
+</html>
+
